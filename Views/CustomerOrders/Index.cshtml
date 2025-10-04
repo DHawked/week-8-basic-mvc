@@ -1,0 +1,101 @@
+@model BasicMVC.ViewModels.CustomerOrderViewModel
+@{
+    ViewData["Title"] = "Müşteri ve Sipariş Bilgileri";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Müşteri ve Sipariş Bilgileri</h2>
+    
+    <!-- Müşteri Bilgileri -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4 class="mb-0">Müşteri Bilgileri</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>Müşteri ID:</strong>
+                </div>
+                <div class="col-md-9">
+                    @Model.Customer.Id
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>Ad:</strong>
+                </div>
+                <div class="col-md-9">
+                    @Model.Customer.FirstName
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>Soyad:</strong>
+                </div>
+                <div class="col-md-9">
+                    @Model.Customer.LastName
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>E-posta:</strong>
+                </div>
+                <div class="col-md-9">
+                    @Model.Customer.Email
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sipariş Bilgileri -->
+    <div class="card">
+        <div class="card-header">
+            <h4 class="mb-0">Sipariş Bilgileri</h4>
+        </div>
+        <div class="card-body">
+            @if (Model.Orders != null && Model.Orders.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Sipariş ID</th>
+                                <th>Ürün Adı</th>
+                                <th>Fiyat</th>
+                                <th>Miktar</th>
+                                <th>Toplam</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model.Orders)
+                            {
+                                <tr>
+                                    <td>@order.Id</td>
+                                    <td>@order.ProductName</td>
+                                    <td>@order.Price.ToString("C")</td>
+                                    <td>@order.Quantity</td>
+                                    <td>@((order.Price * order.Quantity).ToString("C"))</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="4" class="text-end"><strong>Genel Toplam:</strong></td>
+                                <td><strong>@Model.Orders.Sum(o => o.Price * o.Quantity).ToString("C")</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info" role="alert">
+                    Bu müşteriye ait sipariş bulunmamaktadır.
+                </div>
+            }
+        </div>
+    </div>
+</div>
